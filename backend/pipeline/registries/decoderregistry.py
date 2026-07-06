@@ -105,7 +105,11 @@ class DecoderRegistry:
                 demodulator_mode="cw",  # CW mode specifically
                 default_bandwidth=2500,  # 2.5 kHz for CW
                 supports_transmitter_config=False,
-                restart_on_params=[],  # TODO: Add Morse-specific parameters
+                # Morse/CW decoding is driven by the CW tone frequency and bandwidth
+                # supplied by the SSB demodulator/VFO, not by any DecoderConfig field
+                # (the decoder ignores the resolved DecoderConfig entirely). There are
+                # therefore no config parameters whose change should restart the decoder.
+                restart_on_params=[],
                 description="Morse code (CW) decoder",
             ),
             "fsk": DecoderCapabilities(
